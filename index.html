@@ -1451,6 +1451,89 @@
         </div>
       </div>
 
+      <!-- ================= 7. CUSTOMIZED CORPORATE MERCHANDISE & BRANDING + PRODUCT CAROUSEL ================= -->
+      <div id="merchandise-branding" class="mt-8 sm:mt-10 bg-white border border-jamco-gold/35 border-t-4 border-t-jamco-gold rounded-2xl p-5 sm:p-6 lg:p-8 shadow-[0_12px_36px_rgba(99,72,42,0.07)]">
+        <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-6">
+          <!-- Left / Main Info -->
+          <div class="lg:max-w-3xl space-y-4">
+            <div class="flex items-center justify-between sm:justify-start sm:space-x-3">
+              <span class="inline-flex items-center space-x-1.5 px-3 py-1 rounded-md text-[11px] font-semibold text-jamco-bronze bg-jamco-gold/20 border border-jamco-gold/30 uppercase tracking-wider">
+                <i class="fa-solid fa-gift text-jamco-gold"></i>
+                <span>07 · Corporate Merchandise &amp; Branding</span>
+              </span>
+              <span class="text-[10px] sm:text-[11px] font-semibold text-jamco-goldMuted whitespace-nowrap">20+ Custom Products</span>
+            </div>
+
+            <h3 class="text-xl sm:text-2xl lg:text-[26px] font-semibold text-jamco-bronze leading-snug">
+              Customized Corporate Merchandise &amp; Branding
+            </h3>
+
+            <p class="text-slate-600 leading-relaxed text-xs sm:text-sm md:text-[15px]">
+              We provide premium custom-branded corporate gifts, promotional items, and executive merchandise with professional logo printing, laser engraving, embossing, and embroidery—ideal for offices, banks, schools, events, and client gifting.
+            </p>
+
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5 text-xs font-semibold text-slate-700 pt-1">
+              <div class="p-2.5 rounded-lg bg-jamco-cream/80 border border-jamco-gold/30 flex items-center space-x-2">
+                <i class="fa-solid fa-wand-magic-sparkles text-jamco-gold shrink-0"></i>
+                <span>Printing, Laser Engraving, Embossing &amp; Embroidery</span>
+              </div>
+              <div class="p-2.5 rounded-lg bg-jamco-cream/80 border border-jamco-gold/30 flex items-center space-x-2">
+                <i class="fa-solid fa-boxes-stacked text-jamco-gold shrink-0"></i>
+                <span>Bulk Corporate &amp; Institutional Orders</span>
+              </div>
+              <div class="p-2.5 rounded-lg bg-jamco-cream/80 border border-jamco-gold/30 flex items-center space-x-2">
+                <i class="fa-solid fa-award text-jamco-gold shrink-0"></i>
+                <span>Premium Quality &amp; On-Time Delivery</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Right / CTA Actions -->
+          <div class="flex flex-col sm:flex-row lg:flex-col gap-2.5 sm:gap-3 shrink-0 lg:w-52">
+            <button onclick="openQuoteModal('Customized Corporate Merchandise & Branding')" class="w-full px-5 py-3 rounded-lg text-xs font-semibold uppercase tracking-wider jamco-btn-gold shadow-gold-btn text-center flex items-center justify-center space-x-2">
+              <span>Get Quote</span>
+              <i class="fa-solid fa-arrow-right text-[10px]"></i>
+            </button>
+            <a href="https://wa.me/923337221552?text=Hello%20JAMCO,%20we%20would%20like%20a%20quote%20for%20Customized%20Corporate%20Merchandise%20%26%20Branding." target="_blank" rel="noopener noreferrer" class="w-full px-4 py-2.5 rounded-lg border border-jamco-gold/60 text-jamco-bronze font-semibold text-xs flex items-center justify-center space-x-2 hover:bg-jamco-gold/10 transition text-center">
+              <i class="fa-brands fa-whatsapp text-emerald-600 text-sm"></i>
+              <span>+92 333 722 1552</span>
+            </a>
+          </div>
+        </div>
+
+        <!-- Sample Product Slider (Carousel) -->
+        <div class="mt-6 pt-6 border-t border-jamco-gold/25" id="merch-carousel-wrapper">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-4">
+            <div>
+              <h4 class="text-sm sm:text-base font-semibold text-jamco-bronze">
+                Sample Customized JAMCO Products
+              </h4>
+              <p class="text-[11px] sm:text-xs text-slate-500">
+                Custom-branded executive gifts, office essentials &amp; promotional giveaways
+              </p>
+            </div>
+            <div class="flex items-center space-x-2 self-end sm:self-auto">
+              <button type="button" id="merch-prev-btn" onclick="stepMerchCarousel(-1)" class="w-8 h-8 rounded-lg bg-jamco-cream border border-jamco-gold/40 text-jamco-bronze hover:bg-jamco-gold hover:text-jamco-dark flex items-center justify-center text-xs transition shadow-sm" aria-label="Previous merchandise slide">
+                <i class="fa-solid fa-chevron-left"></i>
+              </button>
+              <button type="button" id="merch-next-btn" onclick="stepMerchCarousel(1)" class="w-8 h-8 rounded-lg bg-jamco-cream border border-jamco-gold/40 text-jamco-bronze hover:bg-jamco-gold hover:text-jamco-dark flex items-center justify-center text-xs transition shadow-sm" aria-label="Next merchandise slide">
+                <i class="fa-solid fa-chevron-right"></i>
+              </button>
+            </div>
+          </div>
+
+          <!-- Carousel Viewport -->
+          <div class="overflow-hidden" id="merch-carousel-viewport">
+            <div id="merch-carousel-track" class="flex transition-transform duration-500 ease-out will-change-transform">
+              <!-- Slides populated dynamically from merchProducts array -->
+            </div>
+          </div>
+
+          <!-- Subtle Dot Indicators -->
+          <div id="merch-carousel-dots" class="flex items-center justify-center flex-wrap gap-1.5 mt-4" aria-label="Merchandise carousel pagination"></div>
+        </div>
+      </div>
+
     </div>
   </section>
 
@@ -1781,72 +1864,72 @@
         </p>
       </div>
 
-      <!-- 4 Compact Pillars with Related Corporate Photos -->
-      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-5">
+      <!-- 4 Compact Pillars with Related Corporate Photos (4-in-1 row on mobile, full detail on sm+) -->
+      <div class="grid grid-cols-4 sm:grid-cols-2 lg:grid-cols-4 gap-1.5 sm:gap-4 lg:gap-5">
         
         <!-- Pillar 1: Best Quality -->
-        <div class="bg-white rounded-2xl p-4 sm:p-5 border border-jamco-gold/30 shadow-jamco hover:shadow-jamco-lg hover:-translate-y-1 transition duration-300 flex flex-col justify-between group">
+        <div class="bg-white rounded-xl sm:rounded-2xl p-2 sm:p-5 border border-jamco-gold/30 shadow-jamco hover:shadow-jamco-lg hover:-translate-y-1 transition duration-300 flex flex-col justify-between group text-center sm:text-left">
           <div>
-            <div class="rounded-xl mb-4 bg-jamco-cream/60 border border-jamco-gold/25 h-32 sm:h-36 flex items-center justify-center p-3">
+            <div class="rounded-lg sm:rounded-xl mb-1.5 sm:mb-4 bg-jamco-cream/60 border border-jamco-gold/25 h-12 sm:h-32 lg:h-36 flex items-center justify-center p-1.5 sm:p-3">
               <img src="pillar-quality.svg" alt="Best Quality" class="h-full w-auto object-contain group-hover:scale-105 transition duration-300" />
             </div>
-            <h3 class="text-base sm:text-lg font-semibold text-jamco-bronze mb-1.5">Best Quality</h3>
-            <p class="text-xs sm:text-[13px] text-slate-600 leading-relaxed">
+            <h3 class="text-[10px] sm:text-base lg:text-lg font-semibold text-jamco-bronze leading-tight sm:mb-1.5">Best Quality</h3>
+            <p class="hidden sm:block text-xs sm:text-[13px] text-slate-600 leading-relaxed">
               Uncompromising quality and precision—every product is genuine, inspected, and built for daily corporate use.
             </p>
           </div>
-          <div class="pt-3 mt-4 border-t border-slate-100 flex items-center text-[11px] font-bold text-jamco-bronze">
+          <div class="hidden sm:flex pt-3 mt-4 border-t border-slate-100 items-center text-[11px] font-bold text-jamco-bronze">
             <span>Genuine Products Only</span>
             <i class="fa-solid fa-check ml-auto text-jamco-gold text-xs"></i>
           </div>
         </div>
 
         <!-- Pillar 2: On-Time Delivery -->
-        <div class="bg-white rounded-2xl p-4 sm:p-5 border border-jamco-gold/30 shadow-jamco hover:shadow-jamco-lg hover:-translate-y-1 transition duration-300 flex flex-col justify-between group">
+        <div class="bg-white rounded-xl sm:rounded-2xl p-2 sm:p-5 border border-jamco-gold/30 shadow-jamco hover:shadow-jamco-lg hover:-translate-y-1 transition duration-300 flex flex-col justify-between group text-center sm:text-left">
           <div>
-            <div class="rounded-xl mb-4 bg-jamco-cream/60 border border-jamco-gold/25 h-32 sm:h-36 flex items-center justify-center p-3">
+            <div class="rounded-lg sm:rounded-xl mb-1.5 sm:mb-4 bg-jamco-cream/60 border border-jamco-gold/25 h-12 sm:h-32 lg:h-36 flex items-center justify-center p-1.5 sm:p-3">
               <img src="pillar-delivery.svg" alt="On-Time Delivery" class="h-full w-auto object-contain group-hover:scale-105 transition duration-300" />
             </div>
-            <h3 class="text-base sm:text-lg font-semibold text-jamco-bronze mb-1.5">On-Time Delivery</h3>
-            <p class="text-xs sm:text-[13px] text-slate-600 leading-relaxed">
+            <h3 class="text-[10px] sm:text-base lg:text-lg font-semibold text-jamco-bronze leading-tight sm:mb-1.5">On-Time Delivery</h3>
+            <p class="hidden sm:block text-xs sm:text-[13px] text-slate-600 leading-relaxed">
               Scheduled dispatch and reliable logistics ensure your branches and campuses stay stocked without delays.
             </p>
           </div>
-          <div class="pt-3 mt-4 border-t border-slate-100 flex items-center text-[11px] font-bold text-jamco-bronze">
+          <div class="hidden sm:flex pt-3 mt-4 border-t border-slate-100 items-center text-[11px] font-bold text-jamco-bronze">
             <span>Scheduled Punctuality</span>
             <i class="fa-solid fa-check ml-auto text-jamco-gold text-xs"></i>
           </div>
         </div>
 
         <!-- Pillar 3: Best Prices -->
-        <div class="bg-white rounded-2xl p-4 sm:p-5 border border-jamco-gold/30 shadow-jamco hover:shadow-jamco-lg hover:-translate-y-1 transition duration-300 flex flex-col justify-between group">
+        <div class="bg-white rounded-xl sm:rounded-2xl p-2 sm:p-5 border border-jamco-gold/30 shadow-jamco hover:shadow-jamco-lg hover:-translate-y-1 transition duration-300 flex flex-col justify-between group text-center sm:text-left">
           <div>
-            <div class="rounded-xl mb-4 bg-jamco-cream/60 border border-jamco-gold/25 h-32 sm:h-36 flex items-center justify-center p-3">
+            <div class="rounded-lg sm:rounded-xl mb-1.5 sm:mb-4 bg-jamco-cream/60 border border-jamco-gold/25 h-12 sm:h-32 lg:h-36 flex items-center justify-center p-1.5 sm:p-3">
               <img src="pillar-price.svg" alt="Best Prices" class="h-full w-auto object-contain group-hover:scale-105 transition duration-300" />
             </div>
-            <h3 class="text-base sm:text-lg font-semibold text-jamco-bronze mb-1.5">Best Prices</h3>
-            <p class="text-xs sm:text-[13px] text-slate-600 leading-relaxed">
+            <h3 class="text-[10px] sm:text-base lg:text-lg font-semibold text-jamco-bronze leading-tight sm:mb-1.5">Best Prices</h3>
+            <p class="hidden sm:block text-xs sm:text-[13px] text-slate-600 leading-relaxed">
               Direct wholesale &amp; institutional rates that maximize procurement value without sacrificing quality.
             </p>
           </div>
-          <div class="pt-3 mt-4 border-t border-slate-100 flex items-center text-[11px] font-bold text-jamco-bronze">
+          <div class="hidden sm:flex pt-3 mt-4 border-t border-slate-100 items-center text-[11px] font-bold text-jamco-bronze">
             <span>Wholesale Institutional Rates</span>
             <i class="fa-solid fa-check ml-auto text-jamco-gold text-xs"></i>
           </div>
         </div>
 
         <!-- Pillar 4: Warranty & Support -->
-        <div class="bg-white rounded-2xl p-4 sm:p-5 border border-jamco-gold/30 shadow-jamco hover:shadow-jamco-lg hover:-translate-y-1 transition duration-300 flex flex-col justify-between group">
+        <div class="bg-white rounded-xl sm:rounded-2xl p-2 sm:p-5 border border-jamco-gold/30 shadow-jamco hover:shadow-jamco-lg hover:-translate-y-1 transition duration-300 flex flex-col justify-between group text-center sm:text-left">
           <div>
-            <div class="rounded-xl mb-4 bg-jamco-cream/60 border border-jamco-gold/25 h-32 sm:h-36 flex items-center justify-center p-3">
+            <div class="rounded-lg sm:rounded-xl mb-1.5 sm:mb-4 bg-jamco-cream/60 border border-jamco-gold/25 h-12 sm:h-32 lg:h-36 flex items-center justify-center p-1.5 sm:p-3">
               <img src="pillar-support.svg" alt="Warranty and Support" class="h-full w-auto object-contain group-hover:scale-105 transition duration-300" />
             </div>
-            <h3 class="text-base sm:text-lg font-semibold text-jamco-bronze mb-1.5">Warranty &amp; Support</h3>
-            <p class="text-xs sm:text-[13px] text-slate-600 leading-relaxed">
+            <h3 class="text-[10px] sm:text-base lg:text-lg font-semibold text-jamco-bronze leading-tight sm:mb-1.5">Warranty &amp; Support</h3>
+            <p class="hidden sm:block text-xs sm:text-[13px] text-slate-600 leading-relaxed">
               Comprehensive official warranty coverage backed by a dedicated, rapid-response B2B account desk.
             </p>
           </div>
-          <div class="pt-3 mt-4 border-t border-slate-100 flex items-center text-[11px] font-bold text-jamco-bronze">
+          <div class="hidden sm:flex pt-3 mt-4 border-t border-slate-100 items-center text-[11px] font-bold text-jamco-bronze">
             <span>Full Warranty Coverage</span>
             <i class="fa-solid fa-check ml-auto text-jamco-gold text-xs"></i>
           </div>
@@ -2332,6 +2415,7 @@
             <option value="ID Cards">ID Cards</option>
             <option value="Printing Solutions">Printing Solutions</option>
             <option value="Canteen Services">Canteen Services</option>
+            <option value="Customized Corporate Merchandise & Branding">Customized Corporate Merchandise &amp; Branding</option>
             <option value="Multiple Supplies">Multiple Supplies</option>
           </select>
         </div>
@@ -2714,7 +2798,159 @@
           link.classList.add('active');
         });
       });
+
+      // Initialize Corporate Merchandise Product Carousel
+      initMerchCarousel();
     });
+
+    // ================= CORPORATE MERCHANDISE PRODUCT CAROUSEL =================
+    const merchProducts = [
+      { name: 'Customized Ceramic Mugs', img: 'assets/merch/customized-ceramic-mugs.jpg' },
+      { name: 'Corporate Visiting Cards', img: 'assets/merch/corporate-visiting-cards.jpg' },
+      { name: 'Executive Leather Wallet', img: 'assets/merch/executive-leather-wallet.jpg' },
+      { name: 'Luxury Executive Diary', img: 'assets/merch/luxury-executive-diary.jpg' },
+      { name: 'Executive Metal Pen', img: 'assets/merch/executive-metal-pen.jpg' },
+      { name: 'Corporate Desk Calendar', img: 'assets/merch/corporate-desk-calendar.jpg' },
+      { name: 'Insulated Water Bottle', img: 'assets/merch/insulated-water-bottle.jpg' },
+      { name: 'Luxury Corporate Gift Box', img: 'assets/merch/luxury-corporate-gift-box.jpg' },
+      { name: 'Premium Fabric Tote Bag', img: 'assets/merch/premium-fabric-tote-bag.jpg' },
+      { name: 'Metal & Leather Keychain', img: 'assets/merch/metal-leather-keychain.jpg' },
+      { name: 'Portable Power Bank', img: 'assets/merch/portable-power-bank.jpg' },
+      { name: 'Executive USB Flash Drive', img: 'assets/merch/executive-usb-flash-drive.jpg' },
+      { name: 'Corporate Polo Shirt', img: 'assets/merch/corporate-polo-shirt.jpg' },
+      { name: 'Structured Baseball Cap', img: 'assets/merch/structured-baseball-cap.jpg' },
+      { name: 'Leatherette Mouse Pad', img: 'assets/merch/leatherette-mouse-pad.jpg' },
+      { name: 'Zippered Laptop Sleeve', img: 'assets/merch/zippered-laptop-sleeve.jpg' },
+      { name: 'Corporate ID Card', img: 'assets/merch/corporate-id-card.jpg' },
+      { name: 'Custom Branded Lanyard', img: 'assets/merch/custom-branded-lanyard.jpg' },
+      { name: 'Crystal Award Trophy', img: 'assets/merch/crystal-award-trophy.jpg' },
+      { name: 'Executive Corporate Umbrella', img: 'assets/merch/executive-corporate-umbrella.jpg' }
+    ];
+
+    let merchCurrentIndex = 0;
+    let merchCarouselTimer = null;
+    let merchIsHovered = false;
+
+    function getMerchVisibleCount() {
+      if (window.innerWidth >= 1024) return 4;
+      if (window.innerWidth >= 640) return 2;
+      return 1;
+    }
+
+    function getMerchFallbackSvg(label) {
+      const safeLabel = label.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+      const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="480" height="360" viewBox="0 0 480 360">
+        <defs>
+          <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0%" stop-color="#FAF8F5"/>
+            <stop offset="100%" stop-color="#F5E7C8"/>
+          </linearGradient>
+        </defs>
+        <rect width="480" height="360" fill="url(#bg)"/>
+        <rect x="16" y="16" width="448" height="328" rx="14" fill="none" stroke="#DEB759" stroke-width="1.5" stroke-dasharray="6 4"/>
+        <circle cx="240" cy="145" r="34" fill="#DEB759" fill-opacity="0.22" stroke="#B0934E" stroke-width="1.5"/>
+        <text x="240" y="152" text-anchor="middle" font-family="Outfit, Arial, sans-serif" font-size="14" font-weight="600" fill="#63482A">JAMCO</text>
+        <text x="240" y="218" text-anchor="middle" font-family="Plus Jakarta Sans, Arial, sans-serif" font-size="16" font-weight="600" fill="#63482A">${safeLabel}</text>
+        <text x="240" y="244" text-anchor="middle" font-family="Plus Jakarta Sans, Arial, sans-serif" font-size="11" fill="#8C6D3F">Mockup Placeholder</text>
+      </svg>`;
+      return 'data:image/svg+xml;charset=UTF-8,' + encodeURIComponent(svg);
+    }
+
+    function renderMerchSlides() {
+      const track = document.getElementById('merch-carousel-track');
+      if (!track) return;
+
+      track.innerHTML = merchProducts.map((item) => {
+        const fallback = getMerchFallbackSvg(item.name);
+        return `
+          <div class="merch-slide shrink-0 px-2 box-border">
+            <div class="bg-jamco-cream/70 border border-jamco-gold/30 rounded-xl overflow-hidden shadow-sm hover:shadow-jamco transition-all duration-300 group h-full flex flex-col">
+              <div class="aspect-[4/3] w-full overflow-hidden bg-jamco-cream relative">
+                <img
+                  src="${item.img}"
+                  onerror="this.onerror=null; this.src='${fallback}'"
+                  alt="${item.name} – Custom Branded by JAMCO"
+                  loading="lazy"
+                  class="w-full h-full object-cover transition-transform duration-500 ease-out group-hover:scale-105"
+                />
+              </div>
+              <div class="px-3 py-3 text-center bg-white border-t border-jamco-gold/20 flex-1 flex items-center justify-center">
+                <h5 class="text-xs sm:text-sm font-semibold text-jamco-bronze leading-snug">${item.name}</h5>
+              </div>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function updateMerchCarouselLayout() {
+      const track = document.getElementById('merch-carousel-track');
+      const dotsContainer = document.getElementById('merch-carousel-dots');
+      if (!track) return;
+
+      const visibleCount = getMerchVisibleCount();
+      const slideWidthPct = 100 / visibleCount;
+      const slides = track.querySelectorAll('.merch-slide');
+      slides.forEach((slide) => {
+        slide.style.width = `${slideWidthPct}%`;
+      });
+
+      const maxIndex = Math.max(0, merchProducts.length - visibleCount);
+      if (merchCurrentIndex > maxIndex) merchCurrentIndex = 0;
+
+      track.style.transform = `translateX(-${merchCurrentIndex * slideWidthPct}%)`;
+
+      if (dotsContainer) {
+        const totalPages = Math.ceil(merchProducts.length / visibleCount);
+        const activePage = Math.min(totalPages - 1, Math.floor(merchCurrentIndex / visibleCount));
+        dotsContainer.innerHTML = Array.from({ length: totalPages }, (_, pageIdx) => {
+          const isActive = pageIdx === activePage;
+          const cls = isActive
+            ? 'h-1.5 w-6 rounded-full bg-jamco-gold transition-all'
+            : 'h-1.5 w-2 rounded-full bg-jamco-gold/30 hover:bg-jamco-gold/60 transition-all';
+          return `<button type="button" onclick="goToMerchPage(${pageIdx})" class="${cls}" aria-label="Go to product group ${pageIdx + 1}"></button>`;
+        }).join('');
+      }
+    }
+
+    function stepMerchCarousel(delta) {
+      const visibleCount = getMerchVisibleCount();
+      const maxIndex = Math.max(0, merchProducts.length - visibleCount);
+      merchCurrentIndex += delta;
+      if (merchCurrentIndex > maxIndex) merchCurrentIndex = 0;
+      if (merchCurrentIndex < 0) merchCurrentIndex = maxIndex;
+      updateMerchCarouselLayout();
+      restartMerchCarouselTimer();
+    }
+
+    function goToMerchPage(pageIdx) {
+      const visibleCount = getMerchVisibleCount();
+      const maxIndex = Math.max(0, merchProducts.length - visibleCount);
+      merchCurrentIndex = Math.min(pageIdx * visibleCount, maxIndex);
+      updateMerchCarouselLayout();
+      restartMerchCarouselTimer();
+    }
+
+    function restartMerchCarouselTimer() {
+      if (merchCarouselTimer) clearInterval(merchCarouselTimer);
+      merchCarouselTimer = setInterval(() => {
+        if (!merchIsHovered) {
+          stepMerchCarousel(1);
+        }
+      }, 3500);
+    }
+
+    function initMerchCarousel() {
+      const wrapper = document.getElementById('merch-carousel-wrapper');
+      if (!wrapper) return;
+      renderMerchSlides();
+      updateMerchCarouselLayout();
+      restartMerchCarouselTimer();
+
+      wrapper.addEventListener('mouseenter', () => { merchIsHovered = true; });
+      wrapper.addEventListener('mouseleave', () => { merchIsHovered = false; });
+      window.addEventListener('resize', updateMerchCarouselLayout);
+    }
   </script>
 
 </body>
