@@ -4,7 +4,7 @@ function toggleCategoryMobileMenu() {
   drawer.classList.toggle('open');
 }
 
-function handleCategoryEnquirySubmit(event) {
+async function handleCategoryEnquirySubmit(event) {
   event.preventDefault();
   const form = event.target;
   const statusEl = document.getElementById('enquiry-status');
@@ -34,6 +34,18 @@ function handleCategoryEnquirySubmit(event) {
     return;
   }
 
+  const payload = {
+    full_name: fullName,
+    company_name: company,
+    email: email,
+    phone: phone,
+    service: service,
+    quantity: quantity,
+    city: city,
+    notes: notes,
+    company_website: ''
+  };
+
   const messageLines = [
     'Hello JAMCO Sales Desk,',
     `Name: ${fullName}`,
@@ -50,6 +62,24 @@ function handleCategoryEnquirySubmit(event) {
 
   const encoded = encodeURIComponent(messageLines.join('\n'));
   const waUrl = `https://wa.me/923337221552?text=${encoded}`;
+  const mailUrl = `mailto:info@jamco.pk?subject=${encodeURIComponent('RFQ: ' + service + ' - ' + company)}&body=${encoded}`;
+
+  let serverDelivered = false;
+  try {
+    const res = await fetch('/api/enquiry.php', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(payload)
+    });
+    if (res.ok) {
+      const json = await res.json();
+      if (json && json.ok) {
+        serverDelivered = true;
+      }
+    }
+  } catch (_) {
+    serverDelivered = false;
+  }
 
   if (typeof window.gtag === 'function') {
     window.gtag('event', 'generate_lead', {
@@ -60,8 +90,11 @@ function handleCategoryEnquirySubmit(event) {
 
   if (statusEl) {
     statusEl.className = 'form-status success';
-    statusEl.innerHTML = `Enquiry validated for <strong>${company}</strong>. Opening WhatsApp sales desk (+92 333 722 1552). You can also <a href="mailto:info@jamco.pk?subject=${encodeURIComponent('RFQ: ' + service + ' - ' + company)}&body=${encoded}" style="text-decoration:underline;color:#065F46;">send via email (info@jamco.pk)</a>.`;
+    if (serverDelivered) {
+      statusEl.innerHTML = `Thank you! Your enquiry for <strong>${company}</strong> has been submitted to <strong>info@jamco.pk</strong>. Need faster response? <a href="${waUrl}" target="_blank" rel="noopener noreferrer" style="text-decoration:underline;color:#065F46;">Chat on WhatsApp</a>.`;
+      form.reset();
+    } else {
+      statusEl.innerHTML = `Enquiry validated for <strong>${company}</strong>. <a href="${waUrl}" target="_blank" rel="noopener noreferrer" style="text-decoration:underline;color:#065F46;">Click here to send via WhatsApp (+92 333 722 1552)</a> or <a href="${mailUrl}" style="text-decoration:underline;color:#065F46;">send via email (info@jamco.pk)</a>.`;
+    }
   }
-
-  window.open(waUrl, '_blank', 'noopener,noreferrer');
 }

@@ -149,42 +149,8 @@
   }
   </script>
   
-  <!-- Tailwind CSS CDN -->
-  <script src="https://cdn.tailwindcss.com"></script>
-  <script>
-    tailwind.config = {
-      darkMode: 'class',
-      theme: {
-        extend: {
-          fontFamily: {
-            sans: ['"Plus Jakarta Sans"', '-apple-system', 'BlinkMacSystemFont', 'sans-serif'],
-            heading: ['"Outfit"', '"Plus Jakarta Sans"', 'sans-serif'],
-            body: ['"Plus Jakarta Sans"', 'sans-serif']
-          },
-          colors: {
-            // EXACT JAMCO.PK COLOR SYSTEM
-            jamco: {
-              gold: '#DEB759',        // Primary signature brand gold
-              goldHover: '#C99E3B',
-              goldLight: '#F5E7C8',
-              goldMuted: '#B0934E',    // Secondary antique gold for text & icons
-              bronze: '#63482A',      // Primary signature deep bronze/mocha
-              bronzeHover: '#4E361E',
-              bronzeOverlay: 'rgba(99, 72, 42, 0.88)',
-              dark: '#0C0906',        // Bottom copyright bar color from jamco.pk
-              cream: '#FAF8F5',       // Warm corporate off-white
-              creamCard: '#FFFFFF'
-            }
-          },
-          boxShadow: {
-            'jamco': '0 8px 25px -4px rgba(99, 72, 42, 0.08), 0 0 0 1px rgba(222, 183, 89, 0.2)',
-            'jamco-lg': '0 20px 40px -10px rgba(99, 72, 42, 0.16), 0 0 0 1px rgba(222, 183, 89, 0.35)',
-            'gold-btn': '0 6px 20px -2px rgba(222, 183, 89, 0.4)'
-          }
-        }
-      }
-    }
-  </script>
+  <!-- Compiled Production Tailwind CSS (No Runtime CDN) -->
+  <link rel="stylesheet" href="/assets/css/tailwind-home.min.css" />
 
   <style>
     /* Global Corporate Typography & Viewport Fit */
@@ -2302,10 +2268,10 @@
             For more than 6 years, we have been serving our clients with excellence, commitment, and trusted professional service.
           </p>
           <div class="flex items-center space-x-3 pt-3 text-slate-200">
-            <a href="https://facebook.com" target="_blank" rel="noopener noreferrer" class="w-9 h-9 rounded-full bg-white/10 hover:bg-jamco-gold hover:text-jamco-dark flex items-center justify-center text-xs transition border border-white/20" aria-label="Facebook"><i class="fa-brands fa-facebook-f"></i></a>
-            <a href="https://instagram.com" target="_blank" rel="noopener noreferrer" class="w-9 h-9 rounded-full bg-white/10 hover:bg-jamco-gold hover:text-jamco-dark flex items-center justify-center text-xs transition border border-white/20" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
-            <a href="https://linkedin.com" target="_blank" rel="noopener noreferrer" class="w-9 h-9 rounded-full bg-white/10 hover:bg-jamco-gold hover:text-jamco-dark flex items-center justify-center text-xs transition border border-white/20" aria-label="LinkedIn"><i class="fa-brands fa-linkedin-in"></i></a>
-            <a href="https://tiktok.com" target="_blank" rel="noopener noreferrer" class="w-9 h-9 rounded-full bg-white/10 hover:bg-jamco-gold hover:text-jamco-dark flex items-center justify-center text-xs transition border border-white/20" aria-label="TikTok"><i class="fa-brands fa-tiktok"></i></a>
+            <a href="#" data-social="facebook" target="_blank" rel="noopener noreferrer" class="hidden w-9 h-9 rounded-full bg-white/10 hover:bg-jamco-gold hover:text-jamco-dark flex items-center justify-center text-xs transition border border-white/20" aria-label="Facebook"><i class="fa-brands fa-facebook-f"></i></a>
+            <a href="#" data-social="instagram" target="_blank" rel="noopener noreferrer" class="hidden w-9 h-9 rounded-full bg-white/10 hover:bg-jamco-gold hover:text-jamco-dark flex items-center justify-center text-xs transition border border-white/20" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
+            <a href="#" data-social="linkedin" target="_blank" rel="noopener noreferrer" class="hidden w-9 h-9 rounded-full bg-white/10 hover:bg-jamco-gold hover:text-jamco-dark flex items-center justify-center text-xs transition border border-white/20" aria-label="LinkedIn"><i class="fa-brands fa-linkedin-in"></i></a>
+            <a href="#" data-social="tiktok" target="_blank" rel="noopener noreferrer" class="hidden w-9 h-9 rounded-full bg-white/10 hover:bg-jamco-gold hover:text-jamco-dark flex items-center justify-center text-xs transition border border-white/20" aria-label="TikTok"><i class="fa-brands fa-tiktok"></i></a>
           </div>
         </div>
 
@@ -2380,10 +2346,10 @@
           <span class="font-bold text-white">info@jamco.pk</span>
         </div>
         <div class="flex items-center space-x-2">
-          <a href="https://facebook.com" target="_blank" rel="noopener noreferrer" class="w-8 h-8 rounded-full bg-jamco-gold text-jamco-dark hover:bg-white flex items-center justify-center transition"><i class="fa-brands fa-facebook-f text-xs"></i></a>
-          <a href="https://instagram.com" target="_blank" rel="noopener noreferrer" class="w-8 h-8 rounded-full bg-jamco-gold text-jamco-dark hover:bg-white flex items-center justify-center transition"><i class="fa-brands fa-instagram text-xs"></i></a>
-          <a href="https://linkedin.com" target="_blank" rel="noopener noreferrer" class="w-8 h-8 rounded-full bg-jamco-gold text-jamco-dark hover:bg-white flex items-center justify-center transition"><i class="fa-brands fa-linkedin-in text-xs"></i></a>
-          <a href="https://tiktok.com" target="_blank" rel="noopener noreferrer" class="w-8 h-8 rounded-full bg-jamco-gold text-jamco-dark hover:bg-white flex items-center justify-center transition"><i class="fa-brands fa-tiktok text-xs"></i></a>
+          <a href="#" data-social="facebook" target="_blank" rel="noopener noreferrer" class="hidden w-8 h-8 rounded-full bg-jamco-gold text-jamco-dark hover:bg-white flex items-center justify-center transition" aria-label="Facebook"><i class="fa-brands fa-facebook-f text-xs"></i></a>
+          <a href="#" data-social="instagram" target="_blank" rel="noopener noreferrer" class="hidden w-8 h-8 rounded-full bg-jamco-gold text-jamco-dark hover:bg-white flex items-center justify-center transition" aria-label="Instagram"><i class="fa-brands fa-instagram text-xs"></i></a>
+          <a href="#" data-social="linkedin" target="_blank" rel="noopener noreferrer" class="hidden w-8 h-8 rounded-full bg-jamco-gold text-jamco-dark hover:bg-white flex items-center justify-center transition" aria-label="LinkedIn"><i class="fa-brands fa-linkedin-in text-xs"></i></a>
+          <a href="#" data-social="tiktok" target="_blank" rel="noopener noreferrer" class="hidden w-8 h-8 rounded-full bg-jamco-gold text-jamco-dark hover:bg-white flex items-center justify-center transition" aria-label="TikTok"><i class="fa-brands fa-tiktok text-xs"></i></a>
         </div>
       </div>
 
@@ -2979,5 +2945,7 @@
     }
   </script>
 
+  <script src="/assets/js/jamco-config.js" defer></script>
+  <script src="/assets/js/jamco-analytics.js" defer></script>
 </body>
 </html>

@@ -28,8 +28,14 @@ jobs:
             **/.github/**
             **/.cpanel.yml
             **/node_modules/**
+            src/**
+            tailwind.config.js
             package.json
             verify.js
+            verify-seo-pages.js
             analyze.js
+            SEO_*.md
+            SEO_*.csv
+            JAMCO_ULTIMATE_SEO_MASTER_REPORT.md
             README.md
             LICENSE
