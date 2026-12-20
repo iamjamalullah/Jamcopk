@@ -1,0 +1,7 @@
+---
+deployment:
+  tasks:
+    - export DEPLOYPATH=/home/markco/public_html/
+    - /bin/cp -f index.html $DEPLOYPATH
+    - /bin/cp -Rf assets $DEPLOYPATH
+    - /bin/cp -f *.css *.svg *.png *.jpg *.webp $DEPLOYPATH
