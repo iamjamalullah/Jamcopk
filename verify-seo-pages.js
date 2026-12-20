@@ -101,14 +101,41 @@ SLUGS.forEach(slug => {
   });
 });
 
-// 4. Homepage internal links to all 10 pages
+// 4. Homepage internal links to all 10 pages + /blog/
 const homeHtml = fs.readFileSync('index.html', 'utf8');
 SLUGS.forEach(slug => {
   assert(homeHtml.includes(`href="/${slug}/"`), `index.html links to /${slug}/`);
+});
+assert(homeHtml.includes('href="/blog/"'), 'index.html links to /blog/');
+
+// 5. Phase 3 Blog hub & 5 Articles
+const BLOG_SLUGS = [
+  'corporate-gift-ideas-pakistan',
+  'corporate-gifting-guide-hr',
+  'employee-welcome-kits-pakistan',
+  'corporate-stationery-procurement-guide',
+  'office-supplies-buying-guide-pakistan'
+];
+
+assert(fs.existsSync('blog/index.html'), 'blog/index.html exists');
+assert(sitemap.includes('<loc>https://jamco.pk/blog/</loc>'), 'sitemap includes /blog/');
+
+BLOG_SLUGS.forEach(bslug => {
+  const bPath = path.join('blog', bslug, 'index.html');
+  assert(fs.existsSync(bPath), `${bPath} exists`);
+  assert(sitemap.includes(`<loc>https://jamco.pk/blog/${bslug}/</loc>`), `sitemap includes /blog/${bslug}/`);
+  const bHtml = fs.readFileSync(bPath, 'utf8');
+  assert(bHtml.includes(`<link rel="canonical" href="https://jamco.pk/blog/${bslug}/" />`), `blog/${bslug}: canonical`);
+  const ld = bHtml.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/);
+  assert(ld, `blog/${bslug}: JSON-LD present`);
+  if (ld) {
+    const types = JSON.parse(ld[1])['@graph'].map(n => n['@type']);
+    assert(types.includes('Article') && types.includes('BreadcrumbList'), `blog/${bslug}: Article + BreadcrumbList schema`);
+  }
 });
 
 if (failures > 0) {
   console.error(`\nTOTAL FAILURES: ${failures}`);
   process.exit(1);
 }
-console.log(`\nALL 10 SEO PAGES + INTERNAL LINKS + SITEMAP PASSED (0 failures).`);
+console.log(`\nALL 10 SEO PAGES + 6 BLOG PAGES + INTERNAL LINKS + SITEMAP PASSED (0 failures).`);
