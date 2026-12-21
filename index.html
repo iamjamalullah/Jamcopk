@@ -2621,6 +2621,9 @@
         `Please send an official quotation and supply terms.`;
 
       const encoded = encodeURIComponent(message);
+      if (typeof window.jamcoTrackEvent === 'function') {
+        window.jamcoTrackEvent('generate_lead', { event_category: 'B2B Enquiry', method: 'rfq_estimator_whatsapp', event_label: services });
+      }
       window.open(`https://wa.me/923337221552?text=${encoded}`, '_blank');
     }
 
@@ -2643,6 +2646,9 @@
         `Please provide itemized pricing.\n\nBest Regards,\n${person}`
       );
 
+      if (typeof window.jamcoTrackEvent === 'function') {
+        window.jamcoTrackEvent('generate_lead', { event_category: 'B2B Enquiry', method: 'rfq_estimator_email', event_label: services });
+      }
       window.location.href = `mailto:info@jamco.pk?subject=${subject}&body=${body}`;
     }
 
@@ -2662,6 +2668,9 @@
         `📦 *Category:* ${service}\n` +
         (notes ? `📝 *Details:* ${notes}\n` : '');
 
+      if (typeof window.jamcoTrackEvent === 'function') {
+        window.jamcoTrackEvent('generate_lead', { event_category: 'B2B Enquiry', method: 'quote_modal_whatsapp', event_label: service });
+      }
       window.open(`https://wa.me/923337221552?text=${encodeURIComponent(msg)}`, '_blank');
       closeQuoteModal();
     }
@@ -2682,6 +2691,9 @@
         `📌 *Service:* ${service}\n` +
         `💬 *Message:* ${msg}`;
 
+      if (typeof window.jamcoTrackEvent === 'function') {
+        window.jamcoTrackEvent('generate_lead', { event_category: 'B2B Enquiry', method: 'contact_form_whatsapp', event_label: service });
+      }
       window.open(`https://wa.me/923337221552?text=${encodeURIComponent(text)}`, '_blank');
       alert('Thank you! Your message has been sent to JAMCO.');
       document.getElementById('jamco-contact-form').reset();

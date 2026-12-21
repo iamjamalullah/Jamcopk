@@ -1,19 +1,26 @@
 (function () {
+  if (window.__jamcoGaInitialized) return;
+  window.__jamcoGaInitialized = true;
+
   const cfg = window.JAMCO_CONFIG || {};
   const id = typeof cfg.ga4MeasurementId === 'string' ? cfg.ga4MeasurementId.trim() : '';
 
   if (id && /^G-[A-Z0-9]+$/i.test(id)) {
     window.dataLayer = window.dataLayer || [];
-    window.gtag = function () {
-      window.dataLayer.push(arguments);
-    };
+    if (typeof window.gtag !== 'function') {
+      window.gtag = function () {
+        window.dataLayer.push(arguments);
+      };
+    }
     window.gtag('js', new Date());
-    window.gtag('config', id, { anonymize_ip: true });
+    window.gtag('config', id);
 
-    const s = document.createElement('script');
-    s.async = true;
-    s.src = 'https://www.googletagmanager.com/gtag/js?id=' + encodeURIComponent(id);
-    document.head.appendChild(s);
+    if (!document.querySelector('script[src*="googletagmanager.com/gtag/js?id=' + id + '"]')) {
+      const s = document.createElement('script');
+      s.async = true;
+      s.src = 'https://www.googletagmanager.com/gtag/js?id=' + encodeURIComponent(id);
+      document.head.appendChild(s);
+    }
   }
 
   function track(eventName, params) {
@@ -21,6 +28,8 @@
       window.gtag('event', eventName, params || {});
     }
   }
+
+  window.jamcoTrackEvent = track;
 
   document.addEventListener('click', function (e) {
     const link = e.target.closest('a, button');
@@ -39,6 +48,7 @@
       track('request_quote_click', { event_category: 'engagement', link_location: window.location.pathname });
     }
   });
+
   function hydrateSocialLinks() {
     const socials = cfg.socialUrls || {};
     document.querySelectorAll('[data-social]').forEach(function (el) {
