@@ -99,6 +99,9 @@ SLUGS.forEach(slug => {
   requiredFields.forEach(f => {
     assert(html.includes(`name="${f}"`), `${slug}: form field ${f} present`);
   });
+
+  // No literal undefined text
+  assert(!html.includes('>undefined<') && !html.includes('value="undefined"'), `${slug}: no literal undefined text`);
 });
 
 // 4. Homepage internal links to all 10 pages + /blog/

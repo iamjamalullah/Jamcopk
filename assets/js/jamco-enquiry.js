@@ -81,20 +81,34 @@ async function handleCategoryEnquirySubmit(event) {
     serverDelivered = false;
   }
 
-  if (typeof window.gtag === 'function') {
-    window.gtag('event', 'generate_lead', {
-      event_category: 'B2B Enquiry',
-      event_label: service
-    });
+  function fireLeadEvent(method) {
+    if (typeof window.jamcoTrackEvent === 'function') {
+      window.jamcoTrackEvent('generate_lead', {
+        event_category: 'B2B Enquiry',
+        method: method,
+        event_label: service
+      });
+    } else if (typeof window.gtag === 'function') {
+      window.gtag('event', 'generate_lead', {
+        event_category: 'B2B Enquiry',
+        method: method,
+        event_label: service
+      });
+    }
   }
 
   if (statusEl) {
     statusEl.className = 'form-status success';
     if (serverDelivered) {
+      fireLeadEvent('category_form_php');
       statusEl.innerHTML = `Thank you! Your enquiry for <strong>${company}</strong> has been submitted to <strong>info@jamco.pk</strong>. Need faster response? <a href="${waUrl}" target="_blank" rel="noopener noreferrer" style="text-decoration:underline;color:#065F46;">Chat on WhatsApp</a>.`;
       form.reset();
     } else {
-      statusEl.innerHTML = `Enquiry validated for <strong>${company}</strong>. <a href="${waUrl}" target="_blank" rel="noopener noreferrer" style="text-decoration:underline;color:#065F46;">Click here to send via WhatsApp (+92 333 722 1552)</a> or <a href="${mailUrl}" style="text-decoration:underline;color:#065F46;">send via email (info@jamco.pk)</a>.`;
+      statusEl.innerHTML = `Enquiry validated for <strong>${company}</strong>. <a id="eq-fallback-wa" href="${waUrl}" target="_blank" rel="noopener noreferrer" style="text-decoration:underline;color:#065F46;">Click here to send via WhatsApp (+92 333 722 1552)</a> or <a id="eq-fallback-mail" href="${mailUrl}" style="text-decoration:underline;color:#065F46;">send via email (info@jamco.pk)</a>.`;
+      const waEl = document.getElementById('eq-fallback-wa');
+      const mailEl = document.getElementById('eq-fallback-mail');
+      if (waEl) waEl.addEventListener('click', () => fireLeadEvent('category_form_whatsapp'), { once: true });
+      if (mailEl) mailEl.addEventListener('click', () => fireLeadEvent('category_form_email'), { once: true });
     }
   }
 }

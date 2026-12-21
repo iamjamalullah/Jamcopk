@@ -4,6 +4,7 @@
 
   const cfg = window.JAMCO_CONFIG || {};
   const id = typeof cfg.ga4MeasurementId === 'string' ? cfg.ga4MeasurementId.trim() : '';
+  const isDebug = window.location.search.indexOf('ga_debug=1') !== -1;
 
   if (id && /^G-[A-Z0-9]+$/i.test(id)) {
     window.dataLayer = window.dataLayer || [];
@@ -13,7 +14,7 @@
       };
     }
     window.gtag('js', new Date());
-    window.gtag('config', id);
+    window.gtag('config', id, isDebug ? { debug_mode: true } : {});
 
     if (!document.querySelector('script[src*="googletagmanager.com/gtag/js?id=' + id + '"]')) {
       const s = document.createElement('script');
@@ -24,8 +25,10 @@
   }
 
   function track(eventName, params) {
-    if (typeof window.gtag === 'function') {
-      window.gtag('event', eventName, params || {});
+    if (typeof window.gtag === 'function' && id) {
+      const payload = Object.assign({}, params || {}, { send_to: id });
+      if (isDebug) payload.debug_mode = true;
+      window.gtag('event', eventName, payload);
     }
   }
 
@@ -35,7 +38,8 @@
     const link = e.target.closest('a, button');
     if (!link) return;
 
-    const href = link.getAttribute('href') || '';
+    const rawHref = (link.getAttribute('href') || '').trim();
+    const href = rawHref.toLowerCase();
     const onclick = link.getAttribute('onclick') || '';
 
     if (href.includes('wa.me')) {
